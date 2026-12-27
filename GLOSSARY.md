@@ -1,6 +1,6 @@
 # Glossary
 
-Abbreviations and short names used in this repository, its README and the
+Terms and abbreviations used in this repository, its README and the
 [overview diagram](docs/img/problems-and-approaches.svg). Entries explain what a term means
 here; the linked ADRs, specs and inventories remain the authoritative definitions.
 
@@ -76,6 +76,28 @@ Two abbreviations have more than one meaning in this repo — read them from con
 | ICESat-2 | Ice, Cloud and land Elevation Satellite-2 — spaceborne lidar. |
 | ISS | International Space Station — the GEDI platform, which limits GEDI's latitude coverage. |
 | NFI | National Forest Inventory — field-plot-based national forest statistics. |
+
+## Forest cover and change
+
+| Term | Meaning |
+|---|---|
+| Tree cover (canopy cover) | The percentage of ground covered by tree crowns as seen from above. An orchard can have high tree cover even though its land use is agricultural. |
+| Forest cover | The area that meets the [forest definition for a run](docs/adr/0002-forest-definition.md) at a given time. The [v1 baseline](specs/v1_forest_baseline.md) uses a canopy threshold, a land mask and a minimum patch size. |
+| Forest disturbance | An event that changes forest structure, such as a fire, windstorm or timber harvest. Seasonal browning alone cannot confirm a disturbance. |
+| Tree cover loss | A decrease in canopy cover as trees die or are removed. It can occur on forest or non-forest land. |
+| Forest loss | A change from forest to non-forest over a given period, using the same forest definition throughout. If the definition depends on canopy cover, the loss can be temporary. |
+| Forest degradation | A sustained decline in forest condition, such as reduced capacity to support native species or store carbon, while the land still qualifies as forest. [FAO guidance](https://www.fao.org/sustainable-forest-management-toolbox/modules/reducing-forest-degradation/) describes how to assess change against a baseline. |
+| Deforestation | Conversion of forest to another land use, such as cropland. [FAO FRA 2025](https://fra-data.fao.org/definitions/fra/2025/en/tad) also counts a permanent drop below the canopy threshold in its forest definition. |
+| Net change in forest area | Forest area gained minus forest area lost over the same period under the same definition. Zero net change can hide losses in one place and gains elsewhere. |
+
+In [Hansen GFC v1.12](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html),
+`lossyear` records the year the product detected a stand-replacing disturbance, such as
+a clear-cut. The label alone cannot establish the [month of loss](docs/adr/0004-monthly-target-definition.md),
+the cause or the subsequent land use.
+
+Two clear-cuts can look alike on a tree cover loss map. Under FAO FRA 2025, land where
+forest is expected to regenerate after harvest still counts as forest. Clearing forest
+to grow crops counts as deforestation.
 
 ## Forest datasets and products
 
